@@ -5,6 +5,9 @@ import { site, projects, work, research, prints, quotes, resume, footer } from '
 
 const SHOW_WRITING = true;
 
+// the playlist easter egg only appears once footer.playlistHref is a real link
+const HAS_PLAYLIST = footer.playlistHref !== '#' && footer.playlistHref !== '';
+
 const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
@@ -35,7 +38,11 @@ const formatDate = (date: Date) =>
         <a href={site.github}>github</a>, or just <a href={`mailto:${site.email}`}>email me</a>.
       </p>
       <p class="psst" id="psst" title="click me">
-        psst, there's a paper plane and a hidden playlist somewhere on this page ♪
+        {
+          HAS_PLAYLIST
+            ? "psst, there's a paper plane and a hidden playlist somewhere on this page ♪"
+            : "psst, there's a paper plane hidden somewhere on this page"
+        }
       </p>
     </section>
 
@@ -137,7 +144,6 @@ const formatDate = (date: Date) =>
     */}
 
     <!-- ===== resume ===== -->
-    {/* hidden for now, waiting on the pdf
     <section>
       <h2>resume</h2>
       <p class="resume-line">
@@ -148,7 +154,6 @@ const formatDate = (date: Date) =>
       </p>
       <p class="caption">{resume.meta}</p>
     </section>
-    */}
 
     <!-- ===== footer ===== -->
     <footer>
@@ -173,23 +178,25 @@ const formatDate = (date: Date) =>
       </div>
       <div class="footer-bottom">
         <span class="copyright">{footer.copyright}</span>
-        <span class="hidden-playlist" id="hidden-playlist">
-          <svg
-            class="music-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-          <a href={footer.playlistHref}>{footer.playlistText}</a>
-        </span>
+        {HAS_PLAYLIST && (
+          <span class="hidden-playlist" id="hidden-playlist">
+            <svg
+              class="music-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <a href={footer.playlistHref}>{footer.playlistText}</a>
+          </span>
+        )}
       </div>
     </footer>
   </main>

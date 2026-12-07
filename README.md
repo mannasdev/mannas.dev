@@ -22,9 +22,10 @@ npm run build   # static output in dist/
 
 ## TODOs left for you
 
-- `src/data/site.ts`: set the research paper link, the hidden **playlist** link, and
-  replace the placeholder **work history** and **kind words** with real ones.
-- Drop your resume at `public/resume.pdf`.
+- `src/data/site.ts`: set the hidden **playlist** link (`footer.playlistHref`). Until it's a
+  real url, the playlist easter egg and its mention in the "psst" line stay hidden.
+- Replace the placeholder **kind words** with real ones before un-hiding that section.
+- Share image: `public/og.png` (1200×630). Regenerate it if your tagline changes.
 - Replace the placeholder bodies in `src/content/writing/*.md`.
 
 ## Adding a blog post
@@ -46,7 +47,8 @@ It appears on the homepage automatically (sorted by date, newest first) at
 ## Easter eggs
 
 - Click the "psst" line in the intro — a paper plane flies down to the footer.
-- The hidden playlist fades in at the bottom-right of the footer when you scroll to it.
+- The hidden playlist fades in at the bottom-right of the footer when you scroll to it
+  (only once `footer.playlistHref` is set).
 
 ## Photo credits
 
